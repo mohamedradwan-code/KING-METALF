@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --steel-highlight: rgba(255, 255, 255, 0.08);
+  --steel-shadow: rgba(0, 0, 0, 0.7);
+}
+
+body {
+  @apply bg-steel-900 text-white font-sans;
+  background-image: theme('backgroundImage.steel-gradient');
+  background-blend-mode: overlay;
+  min-height: 100vh;
+}
+
+.glossy-edge {
+  box-shadow: inset 0 1px 0 var(--steel-highlight), inset 0 -1px 0 var(--steel-shadow);
+}
+
+.steel-panel {
+  @apply bg-steel-800 rounded-2xl shadow-inner-steel border border-white/5;
+  position: relative;
+  overflow: hidden;
+}
+
+.steel-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.06) 15%, transparent 30%);
+  transform: translateX(-100%);
+  animation: shimmer 4s infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  60% { transform: translateX(120%); }
+  100% { transform: translateX(120%); }
+}
